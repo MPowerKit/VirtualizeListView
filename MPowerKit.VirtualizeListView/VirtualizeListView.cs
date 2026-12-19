@@ -341,6 +341,11 @@ public partial class VirtualizeListView : ScrollView
 #elif ANDROID
         var scroll = pv as SmoothScrollView;
         scroll?.AdjustScroll(dx, dy);
+#else
+        // Plain targets (other MAUI backends, e.g. Avalonia.Controls.Maui): no native scroll API here,
+        // so go through MAUI's ScrollView, which every backend implements.
+        if (pv is not null && (dx != 0 || dy != 0))
+            _ = ScrollToAsync(ScrollX + dx, ScrollY + dy, false);
 #endif
     }
 
